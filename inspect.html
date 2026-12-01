@@ -366,15 +366,15 @@ this function is more efficient than calling <a class="reference internal" href=
 
 <span class="gp">&gt;&gt;&gt; </span><span class="n">msgspec</span><span class="o">.</span><span class="n">inspect</span><span class="o">.</span><span class="n">type_info</span><span class="p">(</span><span class="n">User</span><span class="p">)</span>
 <span class="go">StructType(</span>
-<span class="go">    cls=User,</span>
+<span class="go">    cls=&lt;class '__main__.User'&gt;,</span>
 <span class="go">    fields=(</span>
 <span class="go">        Field(</span>
 <span class="go">            name='name',</span>
 <span class="go">            encode_name='name',</span>
 <span class="go">            type=StrType(min_length=None, max_length=None, pattern=None),</span>
 <span class="go">            required=True,</span>
-<span class="go">            default=UNSET,</span>
-<span class="go">            default_factory=UNSET</span>
+<span class="go">            default=NODEFAULT,</span>
+<span class="go">            default_factory=NODEFAULT</span>
 <span class="go">        ),</span>
 <span class="go">        Field(</span>
 <span class="go">            name='groups',</span>
@@ -385,8 +385,8 @@ this function is more efficient than calling <a class="reference internal" href=
 <span class="go">                max_length=None</span>
 <span class="go">            ),</span>
 <span class="go">            required=False,</span>
-<span class="go">            default=[],</span>
-<span class="go">            default_factory=UNSET</span>
+<span class="go">            default=NODEFAULT,</span>
+<span class="go">            default_factory=&lt;class 'list'&gt;</span>
 <span class="go">        ),</span>
 <span class="go">        Field(</span>
 <span class="go">            name='email',</span>
@@ -399,7 +399,7 @@ this function is more efficient than calling <a class="reference internal" href=
 <span class="go">            ),</span>
 <span class="go">            required=False,</span>
 <span class="go">            default=None,</span>
-<span class="go">            default_factory=UNSET</span>
+<span class="go">            default_factory=NODEFAULT</span>
 <span class="go">        )</span>
 <span class="go">    ),</span>
 <span class="go">    tag_field=None,</span>
@@ -429,7 +429,8 @@ specific fields are merged into a single <code class="docutils literal notransla
 <span class="go">        max_length=32,</span>
 <span class="go">        pattern='^[a-z_][a-z0-9_-]*$'</span>
 <span class="go">    ),</span>
-<span class="go">    extra_json_schema={'description': 'A valid UNIX username'}</span>
+<span class="go">    extra_json_schema={'description': 'A valid UNIX username'},</span>
+<span class="go">    extra=None</span>
 <span class="go">)</span>
 </pre></div>
 </div>
