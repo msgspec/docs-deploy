@@ -314,6 +314,12 @@
 <ul class="simple">
 <li><p>Constrain the format of integer dictionary keys in generated JSON Schema
 with a <code class="docutils literal notranslate"><span class="pre">propertyNames</span></code> pattern (<a class="extlink-issue reference external" href="https://github.com/msgspec/msgspec/issues/1340">Issue #1340</a>).</p></li>
+<li><p>Fix structs being left untracked by the garbage collector when <code class="docutils literal notranslate"><span class="pre">__post_init__</span></code>
+stores a container in them, which kept reference cycles through the struct
+from ever being freed. This affected <code class="docutils literal notranslate"><span class="pre">msgspec.structs.force_setattr</span></code>, and
+plain attribute assignment in <code class="docutils literal notranslate"><span class="pre">__post_init__</span></code> when decoding or converting
+<code class="docutils literal notranslate"><span class="pre">array_like</span></code> structs, converting with <code class="docutils literal notranslate"><span class="pre">from_attributes=True</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">msgspec.structs.replace</span></code> (<a class="extlink-pr reference external" href="https://github.com/msgspec/msgspec/pull/1392">PR #1392</a>).</p></li>
 </ul>
 </section>
 <section id="version-0-23-0-2026-11-28">
