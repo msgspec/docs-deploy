@@ -1276,6 +1276,11 @@ other than a field for one of these types.</p>
 <a class="reference internal" href="api.html#msgspec.to_builtins" title="msgspec.to_builtins"><code class="xref py py-obj docutils literal notranslate"><span class="pre">msgspec.to_builtins</span></code></a>. <a class="reference internal" href="api.html#msgspec.structs.asdict" title="msgspec.structs.asdict"><code class="xref py py-obj docutils literal notranslate"><span class="pre">msgspec.structs.asdict</span></code></a> and <a class="reference internal" href="api.html#msgspec.structs.astuple" title="msgspec.structs.astuple"><code class="xref py py-obj docutils literal notranslate"><span class="pre">msgspec.structs.astuple</span></code></a>
 always include every field, so <code class="docutils literal notranslate"><span class="pre">UNSET</span></code> values appear in their output
 unchanged - see <a class="reference internal" href="usage.html#to-builtins-vs-asdict"><span class="std std-ref">Converting to and from Builtin Types</span></a>.</p>
+<p>A struct with <code class="docutils literal notranslate"><span class="pre">array_like=True</span></code> encodes as an array, and decoding assigns the
+array’s items to fields by position, so only the <code class="docutils literal notranslate"><span class="pre">UNSET</span></code> fields at the end of
+such a struct are omitted. An <code class="docutils literal notranslate"><span class="pre">UNSET</span></code> field followed by a set field raises a
+<code class="docutils literal notranslate"><span class="pre">TypeError</span></code>, because omitting it would shift the later values into the wrong
+fields.</p>
 </section>
 <section id="enum-intenum-strenum">
 <h2><code class="docutils literal notranslate"><span class="pre">Enum</span></code> / <code class="docutils literal notranslate"><span class="pre">IntEnum</span></code> / <code class="docutils literal notranslate"><span class="pre">StrEnum</span></code><a class="headerlink" href="#enum-intenum-strenum" title="Link to this heading">¶</a></h2>
