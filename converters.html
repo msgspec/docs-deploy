@@ -387,6 +387,25 @@ False.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">enc_hook</span></code> / <code class="docutils literal notranslate"><span class="pre">dec_hook</span></code>: the standard keyword arguments used for
 <a class="reference internal" href="extending.html"><span class="doc">Extending</span></a> msgspec to support additional types.</p></li>
 </ul>
+<p>For example, a query parameter may arrive as a string even when the schema
+expects a nonnegative integer. Each call below converts one input independently:</p>
+<div class="highlight-pycon notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Annotated</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">msgspec</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">class</span><span class="w"> </span><span class="nc">Query</span><span class="p">(</span><span class="n">msgspec</span><span class="o">.</span><span class="n">Struct</span><span class="p">):</span>
+<span class="gp">... </span>    <span class="n">count</span><span class="p">:</span> <span class="n">Annotated</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">msgspec</span><span class="o">.</span><span class="n">Meta</span><span class="p">(</span><span class="n">ge</span><span class="o">=</span><span class="mi">0</span><span class="p">)]</span>
+<span class="gp">...</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">msgspec</span><span class="o">.</span><span class="n">convert</span><span class="p">({</span><span class="s2">"count"</span><span class="p">:</span> <span class="s2">"2"</span><span class="p">},</span> <span class="nb">type</span><span class="o">=</span><span class="n">Query</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="w">    </span><span class="o">...</span>
+<span class="gr">msgspec.ValidationError</span>: <span class="n">Expected `int`, got `str` - at `$.count`</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">msgspec</span><span class="o">.</span><span class="n">convert</span><span class="p">({</span><span class="s2">"count"</span><span class="p">:</span> <span class="s2">"2"</span><span class="p">},</span> <span class="nb">type</span><span class="o">=</span><span class="n">Query</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="go">Query(count=2)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">msgspec</span><span class="o">.</span><span class="n">convert</span><span class="p">({</span><span class="s2">"count"</span><span class="p">:</span> <span class="s2">"-1"</span><span class="p">},</span> <span class="nb">type</span><span class="o">=</span><span class="n">Query</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="w">    </span><span class="o">...</span>
+<span class="gr">msgspec.ValidationError</span>: <span class="n">Expected `int` &gt;= 0 - at `$.count`</span>
+</pre></div>
+</div>
 <hr class="docutils" />
 <p>Taking a look at another protocol - <a class="reference external" href="https://toml.io/en/">TOML</a>. This protocol</p>
 <ul class="simple">
