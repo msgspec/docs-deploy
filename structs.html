@@ -705,6 +705,9 @@ adds a <code class="docutils literal notranslate"><span class="pre">__hash__</sp
 <span class="gr">AttributeError</span>: <span class="n">immutable type: 'Point'</span>
 </pre></div>
 </div>
+<p>To set a field of a frozen struct in <code class="docutils literal notranslate"><span class="pre">__post_init__</span></code>, use
+<a class="reference internal" href="api.html#msgspec.structs.force_setattr" title="msgspec.structs.force_setattr"><code class="xref py py-obj docutils literal notranslate"><span class="pre">msgspec.structs.force_setattr</span></code></a> rather than <code class="docutils literal notranslate"><span class="pre">object.__setattr__</span></code> (see
+<a class="reference internal" href="#struct-gc"><span class="std std-ref">Disabling Garbage Collection</span></a>).</p>
 </section>
 <section id="tagged-unions">
 <span id="struct-tagged-unions"></span><h2>Tagged Unions<a class="headerlink" href="#tagged-unions" title="Link to this heading">¶</a></h2>
@@ -1261,6 +1264,11 @@ structs referencing containers (lists, dicts, structs, …) will.</p>
 <span class="go">True</span>
 </pre></div>
 </div>
+<p>By default, an untracked struct becomes tracked once a tracked object is
+assigned to one of its fields. <code class="docutils literal notranslate"><span class="pre">object.__setattr__</span></code> bypasses this step, so
+reference cycles created with it may never be collected. Use
+<code class="docutils literal notranslate"><span class="pre">super().__setattr__</span></code> in a custom <code class="docutils literal notranslate"><span class="pre">__setattr__</span></code> method, and
+<a class="reference internal" href="api.html#msgspec.structs.force_setattr" title="msgspec.structs.force_setattr"><code class="xref py py-obj docutils literal notranslate"><span class="pre">msgspec.structs.force_setattr</span></code></a> for frozen structs.</p>
 <p>If you <em>are certain</em> that your struct types can <em>never</em> participate in a
 reference cycle, you <em>may</em> find a <a class="reference internal" href="benchmarks.html#struct-gc-benchmark"><span class="std std-ref">performance boost</span></a> from setting <code class="docutils literal notranslate"><span class="pre">gc=False</span></code> on a struct definition. This
 boost is tricky to measure in isolation, since it should only result in the
