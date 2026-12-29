@@ -332,6 +332,8 @@ from ever being freed. This affected <code class="docutils literal notranslate">
 plain attribute assignment in <code class="docutils literal notranslate"><span class="pre">__post_init__</span></code> when decoding or converting
 <code class="docutils literal notranslate"><span class="pre">array_like</span></code> structs, converting with <code class="docutils literal notranslate"><span class="pre">from_attributes=True</span></code>, and
 <code class="docutils literal notranslate"><span class="pre">msgspec.structs.replace</span></code> (<a class="extlink-pr reference external" href="https://github.com/msgspec/msgspec/pull/1392">PR #1392</a>).</p></li>
+<li><p>Sort members of the same plain <code class="docutils literal notranslate"><span class="pre">Enum</span></code> by value when encoding a set
+with <code class="docutils literal notranslate"><span class="pre">order=&quot;deterministic&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">order=&quot;sorted&quot;</span></code> (<a class="extlink-pr reference external" href="https://github.com/msgspec/msgspec/pull/1390">PR #1390</a>).</p></li>
 </ul>
 </section>
 <section id="version-0-23-0-2026-11-28">
